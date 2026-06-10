@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>TB-Tech | AI & Software Development — Next-Gen Solutions</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f9fafc;
+            color: #0f172a;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #eef2ff;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2563eb;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #1e40af;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(37, 99, 235, 0.15);
+        }
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 28px;
+        }
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .company-name {
+            font-size: 1.9rem;
+            font-weight: 800;
+            letter-spacing: -0.8px;
+            background: linear-gradient(135deg, #2563eb, #7c3aed, #db2777);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(145deg, #2563eb20, #7c3aed20);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            color: #2563eb;
+            backdrop-filter: blur(4px);
+            border: 1px solid #ffffff60;
+            box-shadow: 0 8px 20px -6px rgba(37, 99, 235, 0.2);
+        }
+        nav ul {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+        }
+        nav a {
+            text-decoration: none;
+            font-weight: 600;
+            color: #1e293b;
+            transition: 0.25s ease;
+            position: relative;
+            padding: 6px 0;
+            font-size: 1rem;
+        }
+        nav a:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0%;
+            height: 2.5px;
+            background: linear-gradient(90deg, #2563eb, #7c3aed);
+            transition: 0.25s;
+            border-radius: 4px;
+        }
+        nav a:hover:after, nav a.active:after {
+            width: 100%;
+        }
+        nav a:hover, nav a.active {
+            color: #2563eb;
+        }
+
+        .page {
+            display: none;
+            animation: pageFade 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+        .page.active {
+            display: block;
+        }
+        @keyframes pageFade {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero {
+            background: linear-gradient(125deg, #0b1120 0%, #0f172a 45%, #1e293b 100%);
+            color: white;
+            padding: 100px 0 90px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            top: -50%;
+            left: -50%;
+            background: radial-gradient(circle, rgba(37,99,235,0.25) 0%, rgba(124,58,237,0) 70%);
+            animation: rotateGlow 20s linear infinite;
+        }
+        @keyframes rotateGlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .hero .container {
+            position: relative;
+            z-index: 2;
+        }
+        .hero h1 {
+            font-size: 3.6rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            background: linear-gradient(to right, #fff, #a5f3fc, #c084fc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+        }
+        .hero p {
+            font-size: 1.25rem;
+            max-width: 640px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        .about-preview {
+            background: white;
+            padding: 60px 0;
+            text-align: center;
+            border-bottom: 1px solid #eef2ff;
+        }
+        .btn-outline {
+            display: inline-block;
+            margin-top: 24px;
+            padding: 12px 32px;
+            border: 2px solid #2563eb;
+            border-radius: 60px;
+            color: #2563eb;
+            background: transparent;
+            text-decoration: none;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.25s;
+        }
+        .btn-outline:hover {
+            background: #2563eb;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px -8px #2563eb60;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 28px;
+            margin-top: 48px;
+        }
+        .project-card {
+            background: #ffffff;
+            border-radius: 32px;
+            padding: 28px 24px;
+            box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 1px solid #eef2ff;
+        }
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 24px 40px -16px rgba(37, 99, 235, 0.25);
+            border-color: #bbcfff;
+        }
+        .project-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1e293b, #2563eb);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 16px;
+        }
+        .project-card p {
+            color: #475569;
+            margin-bottom: 24px;
+        }
+        .project-card button {
+            background: #2563eb;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 40px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .project-card button:hover {
+            background: #1e40af;
+            transform: scale(1.02);
+        }
+
+        .sector-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin: 40px 0 32px;
+        }
+        .sector-btn {
+            background: #f1f5f9;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 60px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+        }
+        .sector-btn.active, .sector-btn:hover {
+            background: linear-gradient(105deg, #2563eb, #4f46e5);
+            color: white;
+            box-shadow: 0 6px 14px #2563eb30;
+            transform: translateY(-2px);
+        }
+        .projects-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 22px;
+            margin-top: 28px;
+        }
+        .project-item {
+            background: white;
+            padding: 20px;
+            border-radius: 24px;
+            cursor: pointer;
+            transition: all 0.25s;
+            border: 1px solid #e2e8f0;
+        }
+        .project-item:hover {
+            transform: translateY(-6px);
+            border-color: #2563eb;
+            box-shadow: 0 18px 28px -12px rgba(37,99,235,0.2);
+        }
+
+        .price-category {
+            margin: 48px 0;
+        }
+        .price-category h2 {
+            background: linear-gradient(95deg, #0f172a, #1e293b);
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 28px;
+            border-radius: 60px;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 28px;
+        }
+        .price-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+        }
+        .price-card {
+            background: white;
+            border-radius: 28px;
+            padding: 22px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            transition: 0.25s;
+            border: 1px solid #eef2ff;
+        }
+        .price-card:hover {
+            transform: scale(1.01);
+            border-color: #2563eb30;
+            box-shadow: 0 20px 30px -14px #2563eb20;
+        }
+        .price-card h4 {
+            font-size: 1.18rem;
+            font-weight: 700;
+        }
+        .price {
+            font-weight: 800;
+            color: #16a34a;
+            font-size: 1.4rem;
+            margin-right: 16px;
+        }
+        .price-card button {
+            background: #2563eb;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 40px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .price-card button:hover {
+            background: #0f2b6d;
+            transform: translateY(-2px);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(8px);
+            justify-content: center;
+            align-items: center;
+            z-index: 1100;
+        }
+        .modal-content {
+            background: #ffffff;
+            max-width: 520px;
+            width: 90%;
+            padding: 32px 30px;
+            border-radius: 40px;
+            position: relative;
+            animation: modalPop 0.25s ease-out;
+            box-shadow: 0 40px 60px -20px rgba(0,0,0,0.4);
+        }
+        @keyframes modalPop {
+            from { opacity: 0; transform: scale(0.96); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .close, .close-order {
+            position: absolute;
+            right: 24px;
+            top: 20px;
+            font-size: 28px;
+            cursor: pointer;
+            transition: 0.2s;
+            color: #64748b;
+        }
+        .close:hover, .close-order:hover { color: #ef4444; }
+        #order-form input {
+            width: 100%;
+            padding: 14px 16px;
+            margin: 12px 0;
+            border: 1px solid #cbd5e1;
+            border-radius: 20px;
+            font-family: inherit;
+            transition: 0.2s;
+        }
+        #order-form input:focus {
+            border-color: #2563eb;
+            outline: none;
+            box-shadow: 0 0 0 3px #2563eb20;
+        }
+        .btn-primary {
+            background: linear-gradient(100deg, #2563eb, #4f46e5);
+            width: 100%;
+            padding: 14px;
+            border: none;
+            color: white;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.05);
+        }
+
+        footer {
+            background: #0a0f1c;
+            color: #cbd5e6;
+            padding: 56px 0 28px;
+            margin-top: 70px;
+            border-top: 1px solid #1e2a3e;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+        }
+        .footer-col h4 {
+            color: white;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        .footer-col ul {
+            list-style: none;
+        }
+        .footer-col li {
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+            transition: 0.2s;
+            cursor: default;
+        }
+        .footer-col li:hover { color: #60a5fa; transform: translateX(3px); }
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid #1f2a44;
+            margin-top: 48px;
+            padding-top: 28px;
+            font-size: 0.85rem;
+        }
+        .about-container {
+            background: white;
+            padding: 48px 48px;
+            border-radius: 48px;
+            margin: 48px auto;
+            box-shadow: 0 25px 40px -20px rgba(0,0,0,0.08);
+        }
+        .expertise-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin: 20px 0;
+        }
+        .expertise-grid span {
+            background: linear-gradient(115deg, #eef2ff, #e0e7ff);
+            padding: 8px 22px;
+            border-radius: 60px;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+        @media (max-width: 780px) {
+            .header-container {
+                flex-direction: column;
+                gap: 16px;
+            }
+            .hero h1 { font-size: 2.4rem; }
+            .container { padding: 0 20px; }
+        }
+        .project-item strong { font-size: 1.05rem; color: #0f172a; }
+        .error-message { color: #dc2626; background: #fee2e2; padding: 10px; border-radius: 20px; margin-top: 12px; }
+        .success-message { color: #16a34a; background: #dcfce7; padding: 10px; border-radius: 20px; margin-top: 12px; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <div class="logo-area">
+                <div class="logo-icon"><i class="fas fa-microchip"></i></div>
+                <div class="company-name">TB-TECH</div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a data-page="home" class="active">Home</a></li>
+                    <li><a data-page="about">About Us</a></li>
+                    <li><a data-page="projects">Projects</a></li>
+                    <li><a data-page="price">Price & Order</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <div id="home-page" class="page active">
+            <section class="hero">
+                <div class="container">
+                    <h1>Innovative AI & Software Solutions</h1>
+                    <p>Empowering businesses with cutting-edge AI, ML, and full-stack development — from concept to deployment.</p>
+                </div>
+            </section>
+            <section class="about-preview">
+                <div class="container">
+                    <h2>About TB-Tech</h2>
+                    <p>TB-Tech is an Artificial Intelligence and Software Development company focused on delivering innovative, scalable, and secure software solutions for startups, industries, healthcare, and enterprises worldwide.</p>
+                    <a data-page="about" class="btn-outline">Learn More →</a>
+                </div>
+            </section>
+            <section class="top-projects">
+                <div class="container">
+                    <h2>🎯 Top 10 Advanced Projects</h2>
+                    <div class="projects-grid" id="top10-projects-grid"></div>
+                </div>
+            </section>
+        </div>
+
+        <div id="about-page" class="page">
+            <div class="container about-container">
+                <h1 style="font-size: 2.6rem;">🚀 ABOUT TB-TECH</h1>
+                <div class="about-section" style="margin: 32px 0;">
+                    <h3>💡 OUR VISION</h3>
+                    <p>TB-Tech is an Artificial Intelligence and Software Development company focused on delivering innovative, scalable, and secure software solutions for startups, businesses, industries, healthcare, agriculture, education, and enterprise organizations. We specialize in building AI-powered applications, intelligent automation systems, machine learning models, deep learning solutions, cloud-based platforms, and modern web applications that accelerate digital transformation and business growth.</p>
+                </div>
+                <div class="about-section">
+                    <h3>🎯 Our Expertise</h3>
+                    <div class="expertise-grid">
+                        <span>🤖 Artificial Intelligence</span><span>🧠 Machine Learning</span><span>🔬 Deep Learning</span>
+                        <span>✨ Generative AI</span><span>👁️ Computer Vision</span><span>💬 Natural Language Processing</span>
+                        <span>🌐 Full Stack Web Development</span><span>☁️ Cloud Computing</span><span>🔒 Cybersecurity</span>
+                    </div>
+                </div>
+                <div class="about-section" style="margin: 32px 0;">
+                    <h3>🛠️ Services Offered</h3>
+                    <ul style="display: flex; flex-wrap: wrap; gap: 12px; list-style: none; margin-top: 16px;">
+                        <li style="background:#f1f5f9; padding:6px 18px; border-radius:40px;">Custom Software</li>
+                        <li style="background:#f1f5f9; padding:6px 18px; border-radius:40px;">AI-Powered Apps</li>
+                        <li style="background:#f1f5f9; padding:6px 18px; border-radius:40px;">ML/DL Solutions</li>
+                        <li style="background:#f1f5f9; padding:6px 18px; border-radius:40px;">Generative AI</li>
+                        <li style="background:#f1f5f9; padding:6px 18px; border-radius:40px;">SaaS Products</li>
+                        <li style="background:#f1f5f9; padding:6px 18px; border-radius:40px;">Cloud & DevOps</li>
+                    </ul>
+                </div>
+                <div class="about-section">
+                    <h3>⚙️ Technology Stack</h3>
+                    <p><strong>Frontend:</strong> HTML5, CSS3, JavaScript, React</p>
+                    <p><strong>Backend:</strong> Python, Flask, FastAPI, Django</p>
+                    <p><strong>Databases:</strong> PostgreSQL, MySQL, MongoDB, Supabase</p>
+                    <p><strong>AI/ML:</strong> TensorFlow, Keras, PyTorch, Scikit-Learn, OpenCV, LangChain</p>
+                    <p><strong>Cloud:</strong> AWS, Azure, GCP, Render, Vercel</p>
+                </div>
+                <div class="about-section">
+                    <h3>📜 Terms & Conditions</h3>
+                    <h4>✅ What We Provide</h4>
+                    <p>Complete Source Code, Documentation, Online Installation Support, Explanation Session, Deployment Guidance.</p>
+                    <h4>⏳ Support Period: 1 Week (Installation, Troubleshooting, Execution)</h4>
+                    <h4>🔒 Intellectual Property</h4>
+                    <p>All project materials remain property of TB-Tech. Customers may use, modify, deploy for internal/educational purposes but may not resell or redistribute without permission.</p>
+                </div>
+                <div class="about-section"><h3>© TB-Tech. All Rights Reserved.</h3><p>Developed with Innovation, Security, and Artificial Intelligence.</p></div>
+            </div>
+        </div>
+
+        <div id="projects-page" class="page">
+            <div class="container">
+                <h1 style="margin-top: 32px;">Project Sectors</h1>
+                <div class="sector-buttons" id="sector-buttons"></div>
+                <div id="projects-list" class="projects-list"></div>
+                <div id="project-modal" class="modal">
+                    <div class="modal-content">
+                        <span class="close">&times;</span>
+                        <h3 id="modal-title"></h3>
+                        <p id="modal-desc" style="margin-top: 16px;"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="price-page" class="page">
+            <div class="container">
+                <h1 style="margin: 32px 0 16px;">📦 Project Pricing & Order</h1>
+                <div id="price-projects-container"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Order Modal with Phone Number Field -->
+    <div id="order-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-order">&times;</span>
+            <h3>🚀 Place Order</h3>
+            <form id="order-form">
+                <input type="hidden" id="order-project-name">
+                <input type="hidden" id="order-price">
+                <label>📧 Email ID:</label>
+                <input type="email" id="user-email" placeholder="you@example.com" required>
+                <label>📞 Phone Number (with country code):</label>
+                <input type="tel" id="user-phone" placeholder="+91 9876543210" required>
+                <label>👤 User ID / Name:</label>
+                <input type="text" id="user-id" placeholder="Full name or ID" required>
+                <button type="submit" class="btn-primary">Confirm Order <i class="fas fa-arrow-right"></i></button>
+            </form>
+            <div id="order-message" style="margin-top: 16px;"></div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h4>🚀 Latest Projects</h4>
+                <ul><li>AI Recruitment Platform</li><li>AI Healthcare Assistant</li><li>Smart Agriculture Platform</li><li>Brain Tumor Detection</li><li>PDF Chatbot RAG</li><li>Cyber Threat Detection</li><li>Multi-Agent AI Assistant</li></ul>
+            </div>
+            <div class="footer-col">
+                <h4>📞 Contact Us</h4>
+                <p>📧 support@tb-tech.com</p>
+                <p>💼 Careers | 🤝 Partnerships</p>
+                <p>🚀 Project Enquiries 24/7</p>
+                <h4 style="margin-top: 16px;">🔗 Important Links</h4>
+                <p>Terms & Conditions | Privacy Policy | Refund Policy</p>
+            </div>
+            <div class="footer-col">
+                <h4>💡 About TB-Tech</h4>
+                <p>AI, ML, Deep Learning, GenAI, Computer Vision, NLP, Full Stack Development, Cloud, Cybersecurity.</p>
+                <h4>⚙️ Core Stack</h4>
+                <p>Python, React, FastAPI, TensorFlow, PyTorch, OpenCV, AWS.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 TB-Tech | All Rights Reserved | Designed with innovation & AI excellence</p>
+        </div>
+    </footer>
+
+    <script>
+        // -------------------- DATA (Full Projects, Sectors, Pricing) --------------------
+        const SECTORS = {
+            "healthcare": { name: "🏥 Healthcare & Medical AI", projects: ["Disease Prediction System", "Skin Disease Detection (CNN)", "Brain Tumor Detection", "Pneumonia Detection", "Alzheimer Detection", "Heart Disease Prediction", "Stroke Prediction", "Medical Chatbot", "Medical Report Analyzer (LLM)", "Doctor Appointment System", "Medicine Recommendation System", "X-Ray Analysis System", "Dental Disease Detection", "Mental Health Therapist AI", "Healthcare Voice Assistant"] },
+            "agriculture": { name: "🌾 Agriculture AI", projects: ["Plant Disease Detection", "Crop Yield Prediction", "Smart Irrigation System", "Soil Quality Prediction", "Pest Detection System", "Fertilizer Recommendation System", "Weed Detection System", "Fruit Quality Detection", "Crop Price Prediction", "Farm Management Dashboard", "Livestock Health Monitoring", "Smart Greenhouse System", "Leaf Disease Detection", "Weather-based Crop Recommendation", "Agricultural Chatbot"] },
+            "finance": { name: "💰 Finance & Banking", projects: ["Credit Card Fraud Detection", "Loan Approval Prediction", "Stock Market Prediction", "Cryptocurrency Prediction", "Expense Tracker AI", "Financial Advisor Chatbot", "Insurance Claim Prediction", "Customer Churn Prediction", "Risk Assessment System", "Budget Planning AI", "Credit Score Prediction", "Trading Signal Generator", "Tax Assistant AI", "Invoice Processing System", "Fraud Transaction Detection"] },
+            "ecommerce": { name: "🛒 E-Commerce & Retail", projects: ["Product Recommendation Engine", "Price Comparison Website", "Fake Review Detection", "Sales Prediction", "Inventory Forecasting", "Dynamic Pricing System", "Customer Segmentation", "Shopping Assistant Chatbot", "Demand Forecasting", "Product Search Engine", "Fashion Recommendation System", "Return Prediction System", "Customer Sentiment Analysis", "Visitor Tracking Analytics", "Personalized Marketing AI"] },
+            "education": { name: "🎓 Education & Learning", projects: ["AI Tutor", "Student Performance Prediction", "Attendance System", "Exam Evaluation AI", "Personalized Learning Platform", "Career Guidance Chatbot", "Learning Disability Detection", "Online Exam Monitoring", "Question Generation System", "Plagiarism Detection", "Coding Interview Assistant", "AI Teacher Assistant", "Resume Analyzer", "Student Recommendation System", "Skill Assessment Platform"] },
+            "transport": { name: "🚗 Transportation & Automotive", projects: ["Driver Drowsiness Detection", "Vehicle Detection System", "Number Plate Recognition", "Traffic Sign Recognition", "Smart Parking System", "Vehicle Tracking System", "Accident Prediction", "Fleet Management AI", "Lane Detection", "Autonomous Navigation Model", "Traffic Density Analysis", "Vehicle Damage Detection", "Ride Recommendation System", "Fuel Consumption Prediction", "Smart Toll Management"] },
+            "cybersecurity": { name: "🔐 Cybersecurity", projects: ["Intrusion Detection System", "Malware Detection", "Phishing Website Detection", "Vulnerability Scanner", "Password Strength Analyzer", "Secure File Storage", "Network Traffic Analysis", "Threat Intelligence Platform", "Face Authentication System", "Multi-Factor Authentication", "Anomaly Detection", "Blockchain Security System", "Data Leakage Prevention", "Fake Website Detection", "Secure Cloud Storage"] },
+            "computervision": { name: "🎥 Computer Vision", projects: ["Face Recognition System", "Object Detection (YOLO)", "Human Activity Recognition", "Emotion Detection", "Smile Detection", "Crowd Counting", "Fire Detection", "PPE Detection", "Image Forgery Detection", "OCR System", "Document Scanner", "Sign Language Recognition", "Video Surveillance AI", "Face Mask Detection", "Gesture Recognition"] },
+            "nlp": { name: "🎤 NLP & Generative AI", projects: ["ChatGPT Clone", "AI Customer Support Bot", "Voice Assistant", "Text Summarizer", "Translation System", "Question Answering Bot", "Resume Builder AI", "Interview Preparation Bot", "Legal Assistant AI", "Research Paper Analyzer", "Meeting Notes Generator", "Email Generator AI", "PDF Chatbot", "RAG Application", "Multi-Agent AI System"] },
+            "industry": { name: "🏭 Industry 4.0 & Manufacturing", projects: ["Predictive Maintenance", "Defect Detection System", "Quality Inspection AI", "Factory Monitoring Dashboard", "Equipment Failure Prediction", "Smart Inventory Management", "Production Forecasting", "Worker Safety Monitoring", "Energy Consumption Prediction", "Industrial Chatbot", "Smart Warehouse AI", "Robot Vision System", "Machine Monitoring", "Supply Chain Analytics", "Factory Digital Twin"] },
+            "environment": { name: "🌍 Environment & Sustainability", projects: ["Air Quality Prediction", "Flood Prediction", "Forest Fire Detection", "Water Quality Monitoring", "Waste Classification", "Smart Recycling System", "Carbon Footprint Calculator", "Weather Prediction", "Renewable Energy Forecasting", "Pollution Monitoring Dashboard", "Wildlife Detection", "Smart Energy Management", "Climate Change Analytics", "Disaster Prediction", "Environmental Chatbot"] },
+            "top10": { name: "🎯 Top 10 Advanced Projects", projects: ["AI Recruitment Platform", "Multi-Agent Business Assistant", "Smart Agriculture Platform", "AI Healthcare Ecosystem", "Cyber Threat Detection Platform", "Smart Surveillance System", "RAG-based Enterprise Chatbot", "Autonomous Vehicle Vision System", "Predictive Maintenance Platform", "Real-time Fraud Detection System"] }
+        };
+
+        const PRICE_PROJECTS = [
+            {"name": "Attendance System", "category": "Python Web App", "price": 1000},{"name": "Library Management System", "category": "Python Web App", "price": 1000},{"name": "Student Management System", "category": "Python Web App", "price": 1000},{"name": "Online Voting System", "category": "Python Web App", "price": 1000},{"name": "Blood Donation System", "category": "Python Web App", "price": 1000},{"name": "Doctor Appointment System", "category": "Healthcare", "price": 1000},{"name": "Inventory Management System", "category": "Business", "price": 1000},{"name": "Employee Management System", "category": "HR", "price": 1000},{"name": "Courier Tracking System", "category": "Logistics", "price": 1000},{"name": "Travel & Tourism Website", "category": "Web", "price": 1000},{"name": "Heart Disease Prediction", "category": "ML", "price": 1500},{"name": "Stroke Prediction System", "category": "ML", "price": 1500},{"name": "Credit Card Fraud Detection", "category": "ML", "price": 1500},{"name": "Loan Approval Prediction", "category": "ML", "price": 1500},{"name": "Stock Market Prediction", "category": "ML", "price": 1500},{"name": "Cryptocurrency Prediction", "category": "ML", "price": 1500},{"name": "Crop Yield Prediction", "category": "Agri AI", "price": 1500},{"name": "House Price Prediction", "category": "ML", "price": 1500},{"name": "Product Recommendation Engine", "category": "Ecom AI", "price": 1500},{"name": "Fake Review Detection", "category": "NLP", "price": 1500},{"name": "Brain Tumor Detection", "category": "Deep Learning", "price": 1800},{"name": "Skin Disease Detection", "category": "Deep Learning", "price": 1800},{"name": "Pneumonia Detection", "category": "Deep Learning", "price": 1800},{"name": "Emotion Detection", "category": "CV", "price": 1800},{"name": "Face Recognition System", "category": "CV", "price": 1800},{"name": "Driver Drowsiness Detection", "category": "CV", "price": 1800},{"name": "Traffic Sign Recognition", "category": "DL", "price": 1800},{"name": "Number Plate Recognition", "category": "CV", "price": 1800},{"name": "Object Detection (YOLO)", "category": "CV", "price": 1800},{"name": "OCR System", "category": "DL", "price": 1800},{"name": "Sign Language Recognition", "category": "DL", "price": 1800},{"name": "ChatGPT Clone", "category": "GenAI", "price": 2000},{"name": "PDF Chatbot", "category": "GenAI", "price": 2000},{"name": "Resume Analyzer AI", "category": "GenAI", "price": 2000},{"name": "AI Interview Bot", "category": "GenAI", "price": 2000},{"name": "AI Healthcare Assistant", "category": "GenAI", "price": 2000},{"name": "AI Mental Health Chatbot", "category": "GenAI", "price": 2000},{"name": "Voice Assistant", "category": "GenAI", "price": 2000},{"name": "Legal Assistant AI", "category": "GenAI", "price": 2000},{"name": "RAG Chatbot", "category": "GenAI", "price": 2000},{"name": "Multi-Agent AI System", "category": "GenAI", "price": 2000},{"name": "AI Recruitment Platform", "category": "GenAI", "price": 2000}
+        ];
+        
+        function getDescription(projectName) { return `${projectName} leverages state-of-the-art AI/ML models (transformers, CNNs, LLMs) delivering production-ready performance, scalable APIs, and detailed documentation. Perfect for real-world deployment.`; }
+        
+        function loadTop10Projects() {
+            const container = document.getElementById('top10-projects-grid');
+            if(!container) return;
+            const top = SECTORS.top10.projects;
+            container.innerHTML = top.map(name => `<div class="project-card"><h3>${name}</h3><p>${getDescription(name).substring(0, 100)}...</p><button onclick='showProjectDescription("${name.replace(/'/g, "\\'")}", "${getDescription(name).replace(/'/g, "\\'")}")'>Explore <i class="fas fa-arrow-right"></i></button></div>`).join('');
+        }
+        window.showProjectDescription = (name, desc) => { const modal = document.getElementById('project-modal'); document.getElementById('modal-title').innerText = name; document.getElementById('modal-desc').innerText = desc; modal.style.display = 'flex'; modal.querySelector('.close').onclick = () => modal.style.display = 'none'; };
+        
+        let currentSector = null;
+        function loadSectors() {
+            const btnContainer = document.getElementById('sector-buttons');
+            btnContainer.innerHTML = Object.entries(SECTORS).filter(([k])=>k!=='top10').map(([k,v])=>`<button class="sector-btn" data-sector="${k}">${v.name}</button>`).join('');
+            document.querySelectorAll('.sector-btn').forEach(btn => btn.addEventListener('click', ()=>{
+                document.querySelectorAll('.sector-btn').forEach(b=>b.classList.remove('active'));
+                btn.classList.add('active'); currentSector = btn.dataset.sector; loadProjectsForSector(currentSector);
+            }));
+            if(document.querySelector('.sector-btn')) document.querySelector('.sector-btn').click();
+        }
+        function loadProjectsForSector(sectorKey) {
+            const projects = SECTORS[sectorKey].projects;
+            const container = document.getElementById('projects-list');
+            container.innerHTML = projects.map(p => `<div class="project-item" data-name="${p.replace(/'/g, "\\'")}" data-desc="${getDescription(p).replace(/'/g, "\\'")}"><strong>${p}</strong><p style="font-size:0.75rem; margin-top:8px; color:#4b5563;"><i class="fas fa-info-circle"></i> Click for details</p></div>`).join('');
+            document.querySelectorAll('.project-item').forEach(el => el.addEventListener('click', () => { const name = el.dataset.name, desc = el.dataset.desc; const modal = document.getElementById('project-modal'); document.getElementById('modal-title').innerText = name; document.getElementById('modal-desc').innerText = desc; modal.style.display = 'flex'; modal.querySelector('.close').onclick = () => modal.style.display = 'none'; }));
+        }
+        
+        function loadPriceProjects() {
+            const grouped = {1000:[],1500:[],1800:[],2000:[]};
+            PRICE_PROJECTS.forEach(p=> grouped[p.price].push(p));
+            const container = document.getElementById('price-projects-container');
+            container.innerHTML = Object.entries(grouped).map(([price, items]) => `<div class="price-category"><h2><i class="fas fa-tag"></i> ₹${price}</h2><div class="price-grid">${items.map(proj => `<div class="price-card"><div><h4>${proj.name}</h4><small>${proj.category}</small></div><div><span class="price">₹${proj.price}</span><button onclick='openOrderModal("${proj.name.replace(/'/g, "\\'")}", ${proj.price})'>Order Now</button></div></div>`).join('')}</div></div>`).join('');
+        }
+        
+        window.openOrderModal = (name, price) => {
+            const modal = document.getElementById('order-modal');
+            document.getElementById('order-project-name').value = name;
+            document.getElementById('order-price').value = price;
+            modal.style.display = 'flex';
+            document.getElementById('user-email').value = '';
+            document.getElementById('user-phone').value = '';
+            document.getElementById('user-id').value = '';
+            document.getElementById('order-message').innerHTML = '';
+        };
+        
+        // REAL ORDER SUBMISSION with phone number
+        document.getElementById('order-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const projectName = document.getElementById('order-project-name').value;
+            const price = document.getElementById('order-price').value;
+            const userEmail = document.getElementById('user-email').value;
+            const userPhone = document.getElementById('user-phone').value;
+            const userId = document.getElementById('user-id').value;
+            const messageDiv = document.getElementById('order-message');
+            
+            if (!projectName || !price || !userEmail || !userPhone || !userId) {
+                messageDiv.innerHTML = '<p class="error-message">❌ Please fill in all fields (email, phone, name).</p>';
+                return;
+            }
+            
+            messageDiv.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Placing order...';
+            
+            try {
+                const response = await fetch('/api/order', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        project_name: projectName,
+                        user_email: userEmail,
+                        user_phone: userPhone,
+                        user_id: userId,
+                        price: parseInt(price)
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    messageDiv.innerHTML = `<p class="success-message">✅ ${data.message}</p>`;
+                    document.getElementById('user-email').value = '';
+                    document.getElementById('user-phone').value = '';
+                    document.getElementById('user-id').value = '';
+                    setTimeout(() => {
+                        document.getElementById('order-modal').style.display = 'none';
+                        messageDiv.innerHTML = '';
+                    }, 2500);
+                } else {
+                    messageDiv.innerHTML = `<p class="error-message">❌ ${data.error || 'Order failed. Please try again.'}</p>`;
+                }
+            } catch (error) {
+                console.error('Fetch error:', error);
+                messageDiv.innerHTML = '<p class="error-message">❌ Network error. Make sure Flask server is running at http://127.0.0.1:5000</p>';
+            }
+        });
+        
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(`${pageId}-page`).classList.add('active');
+            document.querySelectorAll('nav a').forEach(link => { if(link.dataset.page === pageId) link.classList.add('active'); else link.classList.remove('active'); });
+            if(pageId === 'projects') loadSectors();
+            if(pageId === 'price') loadPriceProjects();
+            if(pageId === 'home') loadTop10Projects();
+        }
+        document.querySelectorAll('nav a').forEach(link => link.addEventListener('click', (e) => { e.preventDefault(); showPage(link.dataset.page); }));
+        document.querySelectorAll('.btn-outline').forEach(btn => btn.addEventListener('click', () => showPage('about')));
+        document.querySelectorAll('.close-order, .close').forEach(el => el && (el.onclick = () => { document.getElementById('order-modal').style.display = 'none'; document.getElementById('project-modal').style.display = 'none'; }));
+        window.onclick = (e) => { if(e.target.classList.contains('modal')) e.target.style.display = 'none'; };
+        showPage('home');
+    </script>
+</body>
+</html>
