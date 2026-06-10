@@ -8,25 +8,27 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-# Corrected: Flask(__name__) with double underscores
 app = Flask(__name__)
 CORS(app)
 
-# ---------- Email Configuration ----------
+# ---------- Email Configuration (from environment variables) ----------
+SMTP_SERVER = os.getenv("SMTP_SERVER", "smtp.gmail.com")
+SMTP_PORT = int(os.getenv("SMTP_PORT", 465))          # SSL port
 SMTP_EMAIL = os.getenv("SMTP_EMAIL")
 SMTP_PASSWORD = os.getenv("SMTP_PASSWORD")
 ADMIN_EMAIL = os.getenv("ADMIN_EMAIL", SMTP_EMAIL)
 
-# Remove spaces from App Password (fix for copy-paste errors)
+# Remove spaces from App Password (common copy‑paste issue)
 if SMTP_PASSWORD:
     SMTP_PASSWORD = SMTP_PASSWORD.replace(" ", "")
 
 if not SMTP_EMAIL or not SMTP_PASSWORD:
-    print("⚠️ ERROR: SMTP_EMAIL or SMTP_PASSWORD missing in .env file")
+    print("⚠️ ERROR: SMTP_EMAIL or SMTP_PASSWORD missing in environment variables")
 else:
     print(f"✅ Email configured: {SMTP_EMAIL} → {ADMIN_EMAIL}")
+    print(f"   Server: {SMTP_SERVER}:{SMTP_PORT} (SSL)")
 
-# ---------- Data (Sectors & Price Projects) ----------
+# ---------- Your existing SECTORS data (exactly as you had) ----------
 SECTORS = {
     "healthcare": {
         "name": "🏥 Healthcare & Medical AI",
@@ -149,6 +151,7 @@ SECTORS = {
     }
 }
 
+# ---------- PRICE_PROJECTS data (exactly as you had) ----------
 PRICE_PROJECTS = [
     {"name": "Attendance System", "category": "Python Web App", "price": 1000},
     {"name": "Library Management System", "category": "Python Web App", "price": 1000},
@@ -233,7 +236,7 @@ def get_projects(sector_key):
 def get_price_projects():
     return jsonify(PRICE_PROJECTS)
 
-# ---------- ORDER ROUTE (Simplified & Reliable) ----------
+# ---------- ORDER ROUTE with SMTP_SSL (port 465) ----------
 @app.route('/api/order', methods=['POST'])
 def place_order():
     data = request.get_json()
@@ -267,24 +270,18 @@ Please contact the customer to arrange delivery and payment.
 -- TB-Tech Automated Order System
 """)
 
-    # Send email using STARTTLS on port 587 (most reliable on hosting platforms)
+    # Send using SMTP_SSL (port 465) with timeout
     try:
-        with smtplib.SMTP("smtp.gmail.com", 587, timeout=10) as server:
-            server.ehlo()
-            server.starttls()
-            server.ehlo()
+        with smtplib.SMTP_SSL(SMTP_SERVER, SMTP_PORT, timeout=30) as server:
             server.login(SMTP_EMAIL, SMTP_PASSWORD)
             server.send_message(msg)
-        print("✅ Email sent successfully via STARTTLS port 587")
+        print("✅ Email sent via SMTP_SSL (port 465)")
         return jsonify({"message": "Order placed successfully! We'll contact you soon."}), 200
     except Exception as e:
-        print("EMAIL ERROR:", str(e))
+        print("❌ Email sending failed:", str(e))
         traceback.print_exc()
-        # Order is still saved – return success to the user even if email fails
-        return jsonify({
-            "message": "Order received successfully. We'll contact you soon."
-        }), 200
+        # Always return success to the user – order is recorded
+        return jsonify({"message": "Order received successfully. We'll contact you soon."}), 200
 
-# Corrected main guard with double underscores
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000, debug=True)
