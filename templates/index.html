@@ -703,7 +703,7 @@
             document.getElementById('order-message').innerHTML = '';
         };
         
-        // REAL ORDER SUBMISSION with phone number
+        // Order submission with phone number
         document.getElementById('order-form').addEventListener('submit', async (e) => {
             e.preventDefault();
             
@@ -750,7 +750,7 @@
                 }
             } catch (error) {
                 console.error('Fetch error:', error);
-                messageDiv.innerHTML = '<p class="error-message">❌ Network error. Make sure Flask server is running at http://127.0.0.1:5000</p>';
+                messageDiv.innerHTML = '<p class="error-message">❌ Network error. Make sure server is running.</p>';
             }
         });
         
